@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers at Atlanta Pickles | Join Our Team</title>
+  <meta name="description" content="Join the Atlanta Pickles team! Browse open positions and complete a quick one-way video interview to apply." />
+  <link rel="icon" href="https://atlantapickles.com/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2D5016;
+      --green-light: #3a6b1c;
+      --gold: #C8A84B;
+      --gold-light: #f0d070;
+      --cream: #FAF7F0;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-500: #888;
+      --gray-700: #444;
+      --gray-900: #111;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.14);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--gray-900);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--green);
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .logo-text {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .header-link {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .header-link:hover { color: var(--white); }
+
+    /* HERO */
+    .hero {
+      background: var(--green);
+      padding: 64px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(200,168,75,0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 18px;
+      font-weight: 400;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 32px;
+    }
+
+    /* HOW IT WORKS */
+    .how-it-works {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 56px;
+      border: 1px solid var(--gray-200);
+    }
+
+    .how-it-works h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-body h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 13px;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+
+    /* JOB CARDS */
+    .jobs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .job-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-200);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .job-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+      border-color: var(--green);
+    }
+
+    @media (max-width: 600px) {
+      .job-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        gap: 16px;
+      }
+    }
+
+    .job-icon {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      background: rgba(45,80,22,0.08);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .job-info {
+      flex: 1;
+    }
+
+    .job-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .job-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .job-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .badge-open {
+      background: rgba(45,80,22,0.1);
+      color: var(--green);
+    }
+
+    .badge-video {
+      background: rgba(200,168,75,0.12);
+      color: #8a6a00;
+    }
+
+    .job-type {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+
+    .apply-btn {
+      flex-shrink: 0;
+      background: var(--green);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .apply-btn:hover {
+      background: var(--green-light);
+    }
+
+    @media (max-width: 600px) {
+      .apply-btn { width: 100%; text-align: center; display: block; }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    .footer-logo {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="https://atlantapickles.com" class="logo">
+        <img src="https://cdn.shopify.com/s/files/1/0661/9224/4900/files/AP_Logo_White.png" alt="Atlanta Pickles" onerror="this.style.display='none'" />
+        <span class="logo-text">Atlanta Pickles</span>
+      </a>
+      <a href="https://atlantapickles.com" class="header-link">← Back to Store</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">We're Hiring</div>
+    <h1>Join the <span>Atlanta Pickles</span> Team</h1>
+    <p>We're a fast-growing, Southern-rooted food brand. Come build something great with us.</p>
+  </section>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-it-works">
+      <h2>How to Apply</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Pick a Role</h4>
+            <p>Browse the open positions below and click on the one that fits you.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Record Your Interview</h4>
+            <p>Answer a few short video questions on your own time — no scheduling needed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Submit Your Resume</h4>
+            <p>Upload your resume or paste a link. We'll be in touch if it's a match!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOBS LIST -->
+    <p class="section-label">Open Positions</p>
+    <div class="jobs-grid">
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/67d9fefc999d24c4ea1b7fc2" target="_blank" rel="noopener">
+        <div class="job-icon">🤝</div>
+        <div class="job-info">
+          <div class="job-title">Brand Ambassador – Saturday Mornings</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Part-Time · In-Person</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/67da067a650d654d13c2c887" target="_blank" rel="noopener">
+        <div class="job-icon">🥒</div>
+        <div class="job-info">
+          <div class="job-title">Kitchen Prep – Production Staff</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Full-Time · In-Person</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/6824f3a0a5c66fe84a21110a" target="_blank" rel="noopener">
+        <div class="job-icon">📊</div>
+        <div class="job-info">
+          <div class="job-title">Business Operations Associate</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Full-Time</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/6824fbc4a5c66fe84a22a5a1" target="_blank" rel="noopener">
+        <div class="job-icon">👨‍🍳</div>
+        <div class="job-info">
+          <div class="job-title">Kitchen Lead – Production Staff</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Full-Time · In-Person</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/682a4e89ca6df55d570deeb2" target="_blank" rel="noopener">
+        <div class="job-icon">💻</div>
+        <div class="job-info">
+          <div class="job-title">Virtual Assistant / Operations & Marketing Manager</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Full-Time · Remote</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/691a22b88d5af727dd417e47" target="_blank" rel="noopener">
+        <div class="job-icon">📱</div>
+        <div class="job-info">
+          <div class="job-title">Social Media & TikTok Live Specialist</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Full-Time</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+      <a class="job-card" href="https://jobs.atlantapickles.com/public-application/693b5f6413c62e6bb2f9c738" target="_blank" rel="noopener">
+        <div class="job-icon">🏭</div>
+        <div class="job-info">
+          <div class="job-title">Warehouse Manager / Operations</div>
+          <div class="job-meta">
+            <span class="job-badge badge-open">● Open</span>
+            <span class="job-badge badge-video">📹 Video Interview</span>
+            <span class="job-type">Full-Time · In-Person</span>
+          </div>
+        </div>
+        <span class="apply-btn">Apply Now →</span>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Atlanta Pickles 🥒</span>
+    <p>Questions? Email us at <a href="mailto:hello@atlantapickles.com">hello@atlantapickles.com</a></p>
+    <p style="margin-top:8px;">© 2025 Evergreen & Market · <a href="https://atlantapickles.com">atlantapickles.com</a></p>
+  </footer>
+
+</body>
+</html>
